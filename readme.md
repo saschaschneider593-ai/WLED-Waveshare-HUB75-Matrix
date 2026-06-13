@@ -1,35 +1,80 @@
-<p align="center">
-  <img src="/images/wled_logo_akemi.png">
-  <a href="https://github.com/MoonModules/WLED-MM/releases"><img src="https://img.shields.io/github/release/MoonModules/WLED-MM.svg?style=flat-square"></a>
-  <a href="https://github.com/MoonModules/WLED-MM/blob/mdev/LICENSE"><img src="https://img.shields.io/github/license/MoonModules/wled-mm?color=blue&style=flat-square"></a>
-  <a href="https://wled.discourse.group"><img src="https://img.shields.io/discourse/topics?colorB=blue&label=forum&server=https%3A%2F%2Fwled.discourse.group%2F&style=flat-square"></a>
-  <a href="https://discord.gg/4CQRmfR"><img src="https://img.shields.io/discord/700041398778331156.svg?colorB=blue&label=discord&style=flat-square"></a>
-  <a href="https://mm.kno.wled.ge"><img src="https://img.shields.io/badge/quick_start-wiki-blue.svg?style=flat-square"></a>
-  <a href="https://github.com/Aircoookie/WLED-App"><img src="https://img.shields.io/badge/app-wled-blue.svg?style=flat-square"></a>
+WLED-MM for Waveshare ESP32-S3 RGB Matrix Board
 
-  </p>
+Custom WLED-MM build for the Waveshare ESP32-S3 RGB Matrix board with 64x64 HUB75/HUB75E RGB LED matrix panels.
 
-# Welcome to WLED MoonModules! ✨
+Hardware
 
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/91013628/230378884-5a0f15ee-1aa2-4998-9df7-ade9f32a3d0f.png">
+Tested with:
 
-MoonModules/WLED is a fork of [wled/WLED](https://github.com/wled/WLED) which contains latest merge of v0.14 of WLED with [additional features](https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/).
+Waveshare ESP32-S3 RGB Matrix board
+ESP32-S3-N32R16
+32 MB flash
+16 MB PSRAM
+64x64 RGB HUB75/HUB75E panel
+1/32 scan / 32scan panel
+5 V power supply
+What this build changes
 
-This fork is created by members of the [Atuline/WLED](https://github.com/atuline/WLED) team to make development against v0.14 possible while still preserving [Atuline/WLED v0.13.x](https://github.com/atuline/WLED/tree/dev) as a stable and supported version. The Atuline/WLED fork is also called WLED SR (Sound Reactive).
+This build adds a custom PlatformIO environment:
 
-More info here: <a href="https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/">what-is-moonmodules</a>
+[env:waveshare_hub75_wifi]
 
-<a href="https://www.paypal.com/donate?business=moonmodules@icloud.com"><img src="https://img.shields.io/badge/send%20me%20a%20small%20gift-paypal-blue.svg" alt="HTML tutorial" style="max-width: 100%;"></a>
-Donations will be used to buy WLED related hardware, software or drinks shared with the contributors of this repo.
+Main changes:
 
-## License 
-WLED-MM is licensed under the [EUPL-1.2](https://joinup.ec.europa.eu/collection/eupl) or later. 
-The official license text is [available in 23 languages](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+ESP32-S3 board target
+OPI PSRAM / OPI memory configuration
+32 MB flash support
+Waveshare HUB75 pinout
+Default LED type set to Hub75Matrix 64x64
+Default chain length set to 1
+Ready-to-flash merged firmware binary included
+Ready-to-flash firmware
 
-## Contributing
-We welcome contributions to this project! See [contributing](https://github.com/MoonModules/WLED/blob/mdev/CONTRIBUTING.md) for more information.
-> We would like to have this repository in a polite and friendly atmosphere, so please be kind and respectful to others. For more details, look at [Code of Conduct](https://github.com/MoonModules/WLED/blob/mdev/CODE_OF_CONDUCT.md).
+The ready firmware file is:
 
-## *Disclaimer:*   
+waveshare_wled_full.bin
 
-Using this software is the users responsibility as it is not bug free. Therefore contributors of this repo are not liable for anything including but not limited to spontaneous combustion of the entire led strip, the house and the inevitable heat death of the universe
+Flash address:
+
+0x0
+
+Example flash command:
+
+python -m esptool --chip esp32s3 --port COM5 --baud 460800 write-flash 0x0 waveshare_wled_full.bin
+
+Replace COM5 with your actual COM port.
+
+First setup
+
+After flashing, WLED starts an access point:
+
+SSID: WLED-Matrix
+Password: wled1234
+
+Open in browser:
+
+http://4.3.2.1
+
+Then configure your Wi-Fi network.
+
+Recommended WLED settings
+
+LED Preferences should show:
+
+LED output: Hub75Matrix 64x64
+Chain Length: 1
+Total LEDs: 4096
+
+2D setup:
+
+Panel dimensions: 64 x 64
+Horizontal panels: 1
+Vertical panels: 1
+Matrix dimensions: 64 x 64 = 4096
+Notes
+
+This is based on WLED-MM / MoonModules and only adds support for the Waveshare ESP32-S3 RGB Matrix board setup.
+
+Original project:
+
+https://github.com/MoonModules/WLED-MM
